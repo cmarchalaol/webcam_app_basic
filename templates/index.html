@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Webcam Stream</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+            font-family: sans-serif;
+            background-color: #f5f5f5;
+        }
+        video {
+            border: 2px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <video id="webcam" autoplay playsinline width="640" height="480"></video>
+
+    <script>
+        const video = document.getElementById('webcam');
+
+        async function startWebcam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                console.error("Erreur d'accès à la webcam:", err);
+                alert("Impossible d'accéder à la webcam. Vérifiez les autorisations.");
+            }
+        }
+
+        startWebcam();
+    </script>
+</body>
+</html>

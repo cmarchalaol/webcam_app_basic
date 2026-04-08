@@ -1,0 +1,6 @@
+pour executer l'appilcation:
+
+uvicorn main:app --reload
+
+
+Puis ouvre http://localhost:8000 dans ton navigateur.
